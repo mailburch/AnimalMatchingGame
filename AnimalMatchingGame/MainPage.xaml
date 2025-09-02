@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AnimalMatchingGame.MainPage"
+    Title="Animal Matching Game">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <!-- Top bar: time + play again -->
+        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+            <Label x:Name="timeLabel"
+                   Text="Time: 0.0"
+                   FontSize="18"
+                   VerticalOptions="Center" />
+            <Button x:Name="PlayAgainButton"
+                    Grid.Column="1"
+                    Text="Play Again"
+                    Clicked="PlayAgainButton_Clicked"
+                    IsVisible="False" />
+        </Grid>
+
+        <!-- 4x4 board; tiles created in code-behind -->
+        <Grid x:Name="gameGrid"
+              RowDefinitions="*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              HeightRequest="360" />
+
+    </VerticalStackLayout>
+</ContentPage>
